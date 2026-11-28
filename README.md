@@ -1,5 +1,7 @@
 # Ministry Pod
 
+Made by Madison Nguyen.
+
 An agentic church operations prototype for U.S. congregations. Leaders can plan multiple Sundays, volunteers can manage availability and serving responses, and the congregation can find events and RSVP. Three AI workers help leaders review role matches and prepare invitation drafts.
 
 ## Run locally

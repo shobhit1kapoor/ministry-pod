@@ -1,0 +1,2095 @@
+:root {
+  color-scheme: dark;
+  --paper: #080c12;
+  --surface: rgba(13, 20, 29, 0.82);
+  --ink: #e9f0ef;
+  --muted: #9eabb0;
+  --faint: #718087;
+  --line: rgba(172, 197, 219, 0.14);
+  --deep: #080e15;
+  --leaf: #b7dcc9;
+  --leaf-dark: #17342c;
+  --moss: #152d29;
+  --lime: #bce4cf;
+  --coral: #e6aa82;
+  --sand: #29251f;
+  --lilac: #252536;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+html,
+body {
+  background: #080c12;
+}
+
+body {
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+  background-color: #080c12;
+  background-image:
+    radial-gradient(ellipse at 62% -8%, rgba(56, 93, 128, 0.2), transparent 42%),
+    radial-gradient(ellipse at 90% 78%, rgba(39, 95, 79, 0.12), transparent 34%),
+    linear-gradient(rgba(149, 176, 201, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(149, 176, 201, 0.045) 1px, transparent 1px),
+    linear-gradient(155deg, #090e16 0%, #080c12 53%, #0a1115 100%);
+  background-size: auto, auto, 30px 30px, 30px 30px, auto;
+}
+
+.app-shell::after {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background-image: radial-gradient(rgba(225, 239, 250, 0.18) 0.55px, transparent 0.8px);
+  background-size: 4px 4px;
+  opacity: 0.09;
+  mix-blend-mode: screen;
+}
+
+.ascii-fish {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.sidebar,
+.main-area {
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar {
+  color: rgba(227, 236, 240, 0.72);
+  background: linear-gradient(180deg, rgba(6, 11, 18, 0.94), rgba(7, 13, 19, 0.84));
+  border-right: 1px solid rgba(164, 190, 211, 0.13);
+  box-shadow: 14px 0 40px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(18px);
+}
+
+.brand-mark {
+  color: #0a1414;
+  background: #bce4cf;
+}
+
+.church-monogram {
+  color: #cbe7d8;
+  background: rgba(188, 228, 207, 0.14);
+  border: 1px solid rgba(188, 228, 207, 0.16);
+}
+
+.nav-item.active {
+  background: rgba(178, 217, 204, 0.1);
+  box-shadow: inset 2px 0 0 #bce4cf;
+}
+
+.privacy-note {
+  background: rgba(235, 243, 247, 0.045);
+  border-color: rgba(205, 222, 234, 0.1);
+}
+
+.privacy-icon {
+  color: #bce4cf;
+  background: rgba(188, 228, 207, 0.12);
+}
+
+.main-area {
+  overflow: hidden;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(8, 13, 21, 0.64);
+  border-bottom-color: rgba(166, 190, 211, 0.12);
+  backdrop-filter: blur(18px);
+}
+
+.breadcrumbs,
+.icon-button,
+.hero-subtitle,
+.card-heading p,
+.pod-title p,
+.metric-note,
+.workspace-section-head p,
+.workspace-hero-panel p,
+.workspace-muted,
+.workspace-card-intro,
+.event-detail p,
+.service-care-card p,
+.community-announcement p {
+  color: var(--muted);
+}
+
+.breadcrumbs b {
+  color: rgba(184, 204, 220, 0.38);
+}
+
+.breadcrumbs strong {
+  color: #dbe8e7;
+}
+
+.eyebrow,
+.heading-overline,
+.card-kicker {
+  color: #9baeb4;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+
+.eyebrow-mark,
+.notification-button i {
+  background: #dfaa82;
+}
+
+.eyebrow-divider,
+.role-details > p span {
+  color: rgba(185, 205, 219, 0.36);
+}
+
+.hero h1,
+.section-heading h2,
+.card-heading h3,
+.pod-title h3,
+.bottom-card-heading h3,
+.next-steps-card h3,
+.workspace-section-head h2,
+.workspace-hero-panel h1,
+.workspace-card-heading h3,
+.availability-card h3,
+.community-ministry-card h3,
+.community-announcement h3,
+.service-brief-modal h2 {
+  color: #edf3f2;
+}
+
+.hero h1 em,
+.workspace-hero-panel h1 em {
+  color: #b6d8cb;
+}
+
+.card-surface,
+.metric-card,
+.status-banner,
+.approval-strip,
+.thread-empty,
+.thread-note,
+.thread-human .thread-message,
+.community-announcement,
+.community-hero-note,
+.service-care-card,
+.service-week,
+.availability-date-row,
+.community-event,
+.workspace-mode-switch,
+.workspace-sample-tag,
+.pod-composer {
+  background: rgba(13, 20, 29, 0.78);
+  border-color: rgba(166, 190, 211, 0.13);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(14px);
+}
+
+.card-surface.cycle-card,
+.card-surface.closeout-card,
+.card-surface.workspace-panel-card,
+.card-surface.availability-card,
+.card-surface.event-list-card,
+.card-surface.community-ministry-card,
+.app-shell .card-surface {
+  background: rgba(13, 20, 29, 0.82);
+  border-color: rgba(166, 190, 211, 0.14);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(16px);
+}
+
+.app-shell .workspace-hero-panel,
+.app-shell .workspace-hero-panel.community-hero {
+  color: #e9f0ef;
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(81, 135, 128, 0.16), transparent 35%),
+    linear-gradient(112deg, rgba(15, 23, 32, 0.94), rgba(14, 25, 29, 0.86));
+  border-color: rgba(166, 190, 211, 0.16);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(16px);
+}
+
+.app-shell .workspace-hero-panel .heading-overline,
+.app-shell .volunteer-picker > span {
+  color: #9eafb3;
+}
+
+.app-shell .workspace-hero-panel h1 {
+  color: #edf3f2;
+}
+
+.app-shell .workspace-hero-panel p {
+  color: #a4b3b6;
+}
+
+.app-shell .community-hero-note {
+  background: rgba(186, 217, 205, 0.07);
+  border-color: rgba(186, 217, 205, 0.12);
+  box-shadow: none;
+}
+
+.app-shell .community-hero-note > span {
+  color: #c5e0d1;
+  background: rgba(153, 194, 174, 0.14);
+}
+
+.app-shell .community-hero-note small {
+  color: #a4b3b6;
+  font-size: 10px;
+}
+
+.app-shell .volunteer-workspace-grid,
+.app-shell .community-content-grid {
+  gap: 18px;
+  padding: 19px 0 0;
+  background: transparent;
+  border: 0;
+}
+
+.app-shell .workspace-tools {
+  margin-top: 30px;
+  padding-top: 23px;
+  border-top-color: rgba(166, 190, 211, 0.13);
+}
+
+.app-shell .volunteer-main-column .workspace-panel-card .workspace-card-heading > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.app-shell .volunteer-main-column .workspace-panel-card .workspace-card-heading > div > div {
+  min-width: 0;
+}
+
+.app-shell .volunteer-main-column .workspace-panel-card .workspace-card-heading h3 {
+  white-space: nowrap;
+}
+
+.app-shell .volunteer-main-column .workspace-panel-card .workspace-card-heading > .workspace-muted {
+  max-width: 150px;
+  flex: 0 0 auto;
+  text-align: right;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.topbar,
+.workspace-mode-switch {
+  border-color: rgba(166, 190, 211, 0.13);
+}
+
+.demo-badge,
+.live-model-badge,
+.workspace-sample-tag {
+  color: #bdcbd0;
+  background: rgba(177, 197, 212, 0.075);
+  border: 1px solid rgba(177, 197, 212, 0.1);
+}
+
+.demo-badge span,
+.live-model-badge i,
+.workspace-sample-tag i,
+.availability-toggle i,
+.availability-pill i {
+  background: #a9d2bd;
+}
+
+.live-model-badge {
+  color: #c1e3d3;
+}
+
+.status-banner {
+  background: linear-gradient(105deg, rgba(23, 39, 44, 0.86), rgba(15, 24, 34, 0.82));
+  border-color: rgba(144, 190, 174, 0.18);
+}
+
+.status-symbol,
+.icon-sand,
+.icon-lilac,
+.icon-green,
+.workspace-icon-badge,
+.pod-title-icon,
+.suggestion-spark {
+  color: #c5e0d1;
+  background: rgba(153, 194, 174, 0.12);
+}
+
+.icon-sand {
+  color: #e0c29d;
+  background: rgba(224, 194, 157, 0.12);
+}
+
+.icon-lilac {
+  color: #c6c5ed;
+  background: rgba(172, 170, 227, 0.12);
+}
+
+.icon-green,
+.role-kids {
+  color: #bce4cf;
+  background: rgba(145, 196, 169, 0.13);
+}
+
+.role-welcome,
+.icon-badge-rose {
+  color: #edb79d;
+  background: rgba(222, 157, 127, 0.13);
+}
+
+.role-worship {
+  color: #bdcbed;
+  background: rgba(142, 166, 213, 0.14);
+}
+
+.role-coffee {
+  color: #e0c29d;
+  background: rgba(204, 169, 122, 0.12);
+}
+
+.metric-card strong,
+.role-title-line > strong,
+.assigned-person,
+.approval-copy strong,
+.status-leading strong,
+.workspace-card-heading h3,
+.availability-date-row strong,
+.volunteer-info strong,
+.service-assignment-row .assignment-main strong,
+.assignment-person strong,
+.closeout-row strong,
+.event-detail h4,
+.community-event strong,
+.step-item strong,
+.thread-message p,
+.thread-human .thread-message p,
+.event-going {
+  color: #e6eeed;
+}
+
+.metric-card > div > small,
+.role-details > p,
+.suggestion-line,
+.match-reason,
+.workspace-muted,
+.availability-date-row small,
+.volunteer-info small,
+.assignment-main span,
+.event-meta,
+.workspace-card-intro,
+.workspace-section-head p,
+.workspace-hero-panel p,
+.brief-modal-date {
+  color: #9aa9af;
+}
+
+.metric-progress {
+  background: rgba(175, 197, 212, 0.13);
+}
+
+.metric-progress span {
+  background: #9fcbb5;
+}
+
+.heading-count,
+.fit-tag,
+.role-status,
+.availability-pill,
+.workspace-status,
+.event-tag {
+  color: #c0d2d2;
+  background: rgba(159, 185, 197, 0.1);
+  border: 1px solid rgba(159, 185, 197, 0.1);
+}
+
+.status-open,
+.workspace-status-open,
+.workspace-status-pending {
+  color: #e7c08e;
+  background: rgba(214, 167, 101, 0.11);
+  border-color: rgba(214, 167, 101, 0.16);
+}
+
+.status-filled,
+.workspace-status-confirmed,
+.workspace-status-served,
+.availability-pill.is-available {
+  color: #bfe2cf;
+  background: rgba(127, 179, 149, 0.12);
+  border-color: rgba(127, 179, 149, 0.16);
+}
+
+.workspace-status-swap-requested,
+.workspace-status-missed {
+  color: #e8ad9e;
+  background: rgba(205, 117, 105, 0.12);
+  border-color: rgba(205, 117, 105, 0.17);
+}
+
+.role-list,
+.role-row,
+.thread-topline,
+.workspace-tools,
+.service-week,
+.volunteer-week-block,
+.volunteer-shift,
+.closeout-row,
+.community-event,
+.availability-date-row,
+.step-item {
+  border-color: rgba(166, 190, 211, 0.13);
+}
+
+.status-leading p,
+.approval-copy small,
+.metric-note,
+.pod-title p,
+.card-heading p,
+.thread-topline > span,
+.thread-meta strong,
+.thread-meta time,
+.thread-message p,
+.room-footnote,
+.workspace-card-intro,
+.community-announcement p,
+.service-care-card p,
+.event-detail p,
+.event-meta,
+.service-week small,
+.availability-date-row small,
+.closeout-progress,
+.thank-you-note p {
+  color: #9ba9ae;
+}
+
+.nav-item:hover,
+.icon-button:hover {
+  color: #f3f7f5;
+  background: rgba(206, 228, 233, 0.08);
+}
+
+.button-primary,
+.button-approve {
+  color: #091512;
+  background: #bce4cf;
+  border-color: rgba(203, 238, 219, 0.5);
+  box-shadow: 0 8px 24px rgba(114, 172, 148, 0.14);
+}
+
+.button-primary:hover:not(:disabled),
+.button-approve:hover:not(:disabled) {
+  color: #07110f;
+  background: #ccebd9;
+}
+
+.button-secondary,
+.assign-button,
+.subtle-action,
+.leader-response-actions button,
+.closeout-choice,
+.draft-copy,
+.brief-link,
+.text-button,
+.mode-tab {
+  color: #c5d4d5;
+  background: rgba(181, 203, 214, 0.065);
+  border-color: rgba(166, 190, 211, 0.16);
+}
+
+.button-secondary:hover:not(:disabled),
+.assign-button:hover,
+.draft-copy:hover,
+.mode-tab:hover {
+  color: #f2f7f7;
+  background: rgba(182, 211, 219, 0.12);
+  border-color: rgba(183, 217, 220, 0.24);
+}
+
+.mode-tab-active {
+  color: #f1f7f4;
+  background: rgba(189, 220, 209, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(189, 220, 209, 0.17);
+}
+
+.text-button,
+.thread-topline button,
+.service-care-card button,
+.community-announcement button {
+  color: #b7ddce;
+}
+
+.approval-strip.approved,
+.thread-note,
+.thread-human .thread-message,
+.thread-empty {
+  background: rgba(31, 49, 46, 0.48);
+  border-color: rgba(149, 195, 172, 0.16);
+}
+
+.agent-pill {
+  color: #c5d2d4;
+  background: rgba(183, 203, 211, 0.055);
+  border-color: rgba(166, 190, 211, 0.13);
+}
+
+.agent-pill.agent-active {
+  color: #d7eee2;
+  background: rgba(129, 188, 155, 0.13);
+  border-color: rgba(159, 211, 181, 0.26);
+}
+
+.agent-rose {
+  color: #efb6a4;
+  background: rgba(197, 120, 103, 0.15);
+}
+
+.agent-sage {
+  color: #bfe2cf;
+  background: rgba(127, 179, 149, 0.14);
+}
+
+.agent-amber {
+  color: #e7c08e;
+  background: rgba(214, 167, 101, 0.14);
+}
+
+.thread-empty strong,
+.thread-meta strong,
+.thread-note .thread-meta strong {
+  color: #d6e8e0;
+}
+
+.thread-human .thread-message p,
+.thread-message p {
+  color: #c4d0d3;
+}
+
+.thread-note-mark {
+  color: #c2e3d1;
+  background: rgba(127, 179, 149, 0.16);
+}
+
+.pod-composer input,
+.cover-select,
+.volunteer-picker select,
+.cover-select option {
+  color: #e7efed;
+  background: #0b121b;
+  border-color: rgba(166, 190, 211, 0.18);
+}
+
+.pod-composer input::placeholder {
+  color: #7d8d95;
+}
+
+.workspace-icon-badge,
+.service-week,
+.availability-date-row,
+.community-event,
+.community-hero-note,
+.community-announcement,
+.service-care-card {
+  color: #e4ecec;
+}
+
+.service-week:hover,
+.service-week.selected,
+.availability-date-row:hover {
+  background: rgba(161, 208, 187, 0.09);
+  border-color: rgba(161, 208, 187, 0.26);
+}
+
+.service-week-status,
+.event-meta > span,
+.event-meta svg,
+.event-going {
+  color: #adbdc1;
+}
+
+.event-date-tile {
+  color: #d6e9e0;
+  background: rgba(158, 199, 179, 0.12);
+  border: 1px solid rgba(158, 199, 179, 0.16);
+}
+
+.event-date-tile span,
+.event-tag {
+  color: #b9d5ca;
+}
+
+.workspace-sample-tag {
+  color: #c4d6d2;
+}
+
+.availability-toggle,
+.availability-pill {
+  color: #c1dfd0;
+  background: rgba(136, 186, 158, 0.11);
+  border-color: rgba(136, 186, 158, 0.16);
+}
+
+.availability-toggle:not(.is-available),
+.availability-pill:not(.is-available) {
+  color: #edb6a5;
+  background: rgba(194, 119, 111, 0.11);
+  border-color: rgba(194, 119, 111, 0.18);
+}
+
+.workspace-modal-backdrop,
+.modal-backdrop {
+  background: rgba(2, 5, 10, 0.76);
+  backdrop-filter: blur(12px);
+}
+
+.service-brief-modal,
+.invite-modal {
+  color: #e8efee;
+  background: rgba(13, 20, 29, 0.97);
+  border: 1px solid rgba(166, 190, 211, 0.17);
+  box-shadow: 0 28px 88px rgba(0, 0, 0, 0.46);
+}
+
+.brief-location,
+.brief-instructions,
+.brief-safety-note,
+.invite-draft,
+.closeout-draft {
+  color: #d8e3e2;
+  background: rgba(164, 194, 205, 0.055);
+  border-color: rgba(166, 190, 211, 0.13);
+}
+
+.brief-location small,
+.invite-draft p,
+.closeout-draft p,
+.modal-note {
+  color: #a9b8bb;
+}
+
+.sidebar-label,
+.demo-badge,
+.live-model-badge,
+.metric-card > div > small,
+.heading-overline,
+.card-kicker,
+.workspace-sample-tag,
+.mode-tab,
+.thread-topline > span,
+.role-status,
+.workspace-status,
+.event-tag,
+.volunteer-picker > span {
+  font-family: var(--mono);
+  letter-spacing: 0.1em;
+}
+
+.toast {
+  color: #e9f2ef;
+  background: rgba(15, 26, 33, 0.96);
+  border: 1px solid rgba(166, 206, 188, 0.24);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+}
+
+.toast > span {
+  color: #bce4cf;
+  background: rgba(127, 179, 149, 0.16);
+}
+
+.page-content {
+  padding-top: 34px;
+  padding-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 3.5vw, 54px);
+}
+
+.hero-subtitle {
+  font-size: 13px;
+}
+
+.section-heading h2 {
+  font-size: 27px;
+}
+
+.heading-overline,
+.eyebrow,
+.card-kicker {
+  font-size: 9px;
+}
+
+.metric-card > div > small {
+  font-size: 9px;
+}
+
+.metric-note {
+  font-size: 10px;
+}
+
+.card-heading h3,
+.bottom-card-heading h3,
+.workspace-card-heading h3,
+.availability-card h3,
+.community-ministry-card h3 {
+  font-size: 22px;
+}
+
+.card-heading p,
+.pod-title p {
+  font-size: 10px;
+}
+
+.role-title-line > strong {
+  font-size: 11px;
+}
+
+.role-details > p,
+.suggestion-line,
+.match-reason {
+  font-size: 9px;
+}
+
+.thread-message p,
+.thread-empty,
+.workspace-card-intro,
+.event-detail p,
+.service-care-card p {
+  font-size: 10px;
+}
+
+.mode-tab,
+.demo-badge,
+.live-model-badge,
+.workspace-sample-tag {
+  font-size: 9px;
+}
+
+.card-surface,
+.metric-card,
+.status-banner,
+.service-week,
+.community-event,
+.community-announcement,
+.service-care-card {
+  border-radius: 16px;
+}
+
+:root {
+  --display: var(--sans);
+}
+
+.dark-mode {
+  --font-inter: "Inter";
+  --color-brand-50: #eef7f2;
+  --color-brand-100: #d8eadf;
+  --color-brand-200: #b6d6c3;
+  --color-brand-300: #87b99b;
+  --color-brand-400: #5c9975;
+  --color-brand-500: #397d59;
+  --color-brand-600: #286749;
+  --color-brand-700: #1c5238;
+  --color-brand-800: #17432f;
+  --color-brand-900: #153926;
+  --color-brand-950: #0d2319;
+}
+
+.app-shell .hero h1,
+.app-shell .workspace-hero-panel h1 {
+  font-family: var(--display);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+.app-shell .hero h1 em,
+.app-shell .workspace-hero-panel h1 em {
+  font-style: normal;
+}
+
+.ascii-fish {
+  mix-blend-mode: screen;
+  opacity: 0.9;
+}
+
+.workspace-card-heading > div > span + div {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.workspace-card-heading h3 {
+  margin-top: 1px;
+}
+
+.workspace-mode-switch > div {
+  width: auto;
+}
+
+.workspace-mode-switch [role="tablist"] {
+  gap: 2px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.workspace-mode-switch [role="tab"] {
+  min-height: 29px;
+  padding: 0 10px;
+  color: #aebdc0;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.workspace-mode-switch [role="tab"][aria-selected="true"] {
+  color: #edf5f1;
+  background: rgba(189, 220, 209, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(189, 220, 209, 0.17);
+}
+
+.app-shell .role-status {
+  min-height: 18px;
+  border-radius: 5px;
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+}
+
+.assign-checkbox {
+  align-items: center;
+  gap: 7px;
+  color: #c5d4d5;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.assign-checkbox > div:first-child {
+  margin-top: 0;
+  border-radius: 5px;
+}
+
+.assign-checkbox p {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.pod-composer > .agent-prompt-input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  align-self: stretch;
+}
+
+.pod-composer .agent-prompt-input input {
+  min-width: 0;
+  height: 100%;
+  padding: 0 12px;
+  color: #e7efed;
+  background: transparent;
+  border: 0;
+  font: inherit;
+}
+
+.volunteer-picker > div {
+  min-width: 0;
+}
+
+.volunteer-picker select {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 30px 0 12px;
+  color: #e7efed;
+  background: rgba(11, 18, 27, 0.88);
+  border-color: rgba(166, 190, 211, 0.18);
+  border-radius: 9px;
+  font-family: var(--sans);
+  font-size: 11px;
+}
+
+.availability-toggle {
+  align-items: center;
+  padding: 4px 7px;
+  border-radius: 7px;
+}
+
+.availability-toggle > div:first-child {
+  margin-top: 0;
+}
+
+.availability-toggle p {
+  color: #c1dfd0;
+  font-size: 10px;
+}
+
+.untitled-modal-shell {
+  width: min(560px, calc(100vw - 32px));
+  max-width: 560px;
+  overflow: visible;
+  background: transparent !important;
+  border-radius: 16px;
+  box-shadow: none !important;
+}
+
+.untitled-modal-dialog {
+  width: 100%;
+  max-height: inherit;
+  overflow-y: auto;
+  border-radius: 16px;
+}
+
+.avatar > div > span,
+.agent-avatar > div > span {
+  color: inherit;
+}
+
+.avatar > div,
+.agent-avatar > div {
+  color: inherit;
+  background: inherit;
+  outline: none;
+}
+
+.availability-toggle:not([data-selected]) p {
+  color: #d7b2a8;
+}
+
+.app-shell .sidebar-label,
+.app-shell .demo-badge,
+.app-shell .live-model-badge,
+.app-shell .heading-overline,
+.app-shell .eyebrow,
+.app-shell .card-kicker {
+  font-size: 10px;
+}
+
+.app-shell .hero-subtitle,
+.app-shell .card-heading p,
+.app-shell .pod-title p {
+  font-size: 12px;
+}
+
+.app-shell .metric-card > div > small {
+  font-size: 10px;
+}
+
+.app-shell .metric-note {
+  font-size: 11px;
+}
+
+.app-shell .role-title-line > strong {
+  font-size: 12px;
+}
+
+.app-shell .role-details > p,
+.app-shell .suggestion-line,
+.app-shell .match-reason {
+  font-size: 10px;
+}
+
+.app-shell .thread-message p,
+.app-shell .thread-empty,
+.app-shell .workspace-card-intro,
+.app-shell .event-detail p,
+.app-shell .service-care-card p {
+  font-size: 11px;
+}
+
+@media (max-width: 680px) {
+  .ascii-fish {
+    opacity: 0.4;
+  }
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgba(164, 217, 195, 0.7);
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .role-row.role-open .assign-checkbox {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: -4px;
+  }
+}
+
+/* Pocket Studio inspired night canvas: near-black, blue morphos, charcoal glass. */
+:root {
+  --paper: #05060a;
+  --surface: rgba(12, 15, 24, 0.84);
+  --ink: #eef2fa;
+  --muted: #9ca8bb;
+  --faint: #737f93;
+  --line: rgba(171, 190, 220, 0.14);
+  --deep: #06070c;
+  --leaf: #9fc3ff;
+  --leaf-dark: #111b30;
+  --moss: #111a2d;
+  --lime: #70a8ff;
+  --coral: #8caeff;
+  --sand: #1b1d2a;
+  --lilac: #171a2b;
+}
+
+html,
+body {
+  background: #05060a;
+}
+
+.app-shell {
+  background-color: #05060a;
+  background-image:
+    radial-gradient(ellipse at 55% 45%, rgba(21, 63, 133, 0.16), transparent 38%),
+    radial-gradient(ellipse at 82% 15%, rgba(44, 91, 171, 0.1), transparent 34%),
+    linear-gradient(rgba(152, 171, 204, 0.052) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(152, 171, 204, 0.052) 1px, transparent 1px),
+    linear-gradient(155deg, #080a11 0%, #05060a 56%, #080a12 100%);
+  background-size: auto, auto, 22px 22px, 22px 22px, auto;
+}
+
+.ascii-butterflies {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0.9;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 12px rgba(50, 125, 255, 0.16));
+  font-family: var(--mono);
+}
+
+.sidebar,
+.topbar,
+.main-area {
+  color: var(--ink);
+}
+
+.sidebar {
+  background: linear-gradient(180deg, rgba(5, 7, 13, 0.96), rgba(7, 9, 16, 0.9));
+  border-right-color: rgba(171, 190, 220, 0.12);
+}
+
+.topbar {
+  background: rgba(6, 8, 14, 0.74);
+  border-bottom-color: rgba(171, 190, 220, 0.12);
+}
+
+.brand-mark {
+  color: #050810;
+  background: #70a8ff;
+  box-shadow: 0 0 26px rgba(55, 126, 255, 0.22);
+}
+
+.church-monogram,
+.privacy-icon,
+.status-symbol,
+.workspace-icon-badge,
+.pod-title-icon,
+.suggestion-spark,
+.icon-green,
+.role-kids {
+  color: #a9cbff;
+  background: rgba(67, 126, 224, 0.14);
+  border-color: rgba(111, 164, 255, 0.18);
+}
+
+.nav-item.active {
+  color: #e9f1ff;
+  background: rgba(77, 137, 233, 0.12);
+  box-shadow: inset 2px 0 0 #70a8ff;
+}
+
+.privacy-note,
+.demo-badge,
+.live-model-badge,
+.workspace-sample-tag {
+  background: rgba(144, 166, 207, 0.055);
+  border-color: rgba(171, 190, 220, 0.12);
+}
+
+.demo-badge span,
+.live-model-badge i,
+.workspace-sample-tag i,
+.availability-toggle i,
+.availability-pill i,
+.eyebrow-mark,
+.notification-button i {
+  background: #70a8ff;
+}
+
+.live-model-badge {
+  color: #a9cbff !important;
+  background: rgba(67, 126, 224, 0.13) !important;
+  box-shadow: inset 0 0 0 1px rgba(111, 164, 255, 0.18);
+}
+
+.live-model-badge svg {
+  color: #70a8ff !important;
+}
+
+.live-dot,
+.thread-live {
+  background: #70a8ff;
+  box-shadow: 0 0 0 3px rgba(70, 132, 242, 0.14);
+}
+
+.live-model-badge,
+.text-button,
+.thread-topline button,
+.service-care-card button,
+.community-announcement button,
+.hero h1 em,
+.workspace-hero-panel h1 em {
+  color: #9fc3ff;
+}
+
+.hero h1 em,
+.workspace-hero-panel h1 em {
+  font-style: normal;
+}
+
+.app-shell .workspace-hero-panel,
+.app-shell .workspace-hero-panel.community-hero {
+  color: #eef2fa;
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(46, 101, 196, 0.16), transparent 36%),
+    linear-gradient(112deg, rgba(10, 13, 22, 0.94), rgba(11, 15, 25, 0.88));
+  border-color: rgba(171, 190, 220, 0.16);
+}
+
+.app-shell .workspace-hero-panel .heading-overline,
+.app-shell .workspace-hero-panel p,
+.app-shell .volunteer-picker > span {
+  color: #a5b1c5;
+}
+
+.app-shell .community-hero-note {
+  background: rgba(74, 130, 222, 0.08);
+  border-color: rgba(105, 158, 244, 0.15);
+}
+
+.app-shell .community-hero-note > span,
+.icon-lilac,
+.icon-sand,
+.role-welcome,
+.icon-badge-rose,
+.role-worship,
+.role-coffee {
+  color: #a9cbff;
+  background: rgba(67, 126, 224, 0.13);
+}
+
+.card-surface,
+.metric-card,
+.status-banner,
+.approval-strip,
+.thread-empty,
+.thread-note,
+.thread-human .thread-message,
+.community-announcement,
+.community-hero-note,
+.service-care-card,
+.service-week,
+.availability-date-row,
+.community-event,
+.workspace-mode-switch,
+.workspace-sample-tag,
+.pod-composer,
+.app-shell .card-surface {
+  background-color: rgba(10, 13, 22, 0.83);
+  border-color: rgba(171, 190, 220, 0.13);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(16px);
+}
+
+.status-banner {
+  background: linear-gradient(105deg, rgba(18, 31, 53, 0.9), rgba(10, 15, 25, 0.86));
+  border-color: rgba(105, 158, 244, 0.18);
+}
+
+.metric-progress span {
+  background: #70a8ff;
+}
+
+.button-primary,
+.button-approve {
+  color: #070b14;
+  background: #70a8ff;
+  border-color: rgba(162, 198, 255, 0.5);
+  box-shadow: 0 8px 24px rgba(58, 125, 241, 0.18);
+}
+
+.button-primary:hover:not(:disabled),
+.button-approve:hover:not(:disabled) {
+  color: #060a12;
+  background: #94bdff;
+}
+
+.button-secondary,
+.assign-button,
+.subtle-action,
+.leader-response-actions button,
+.closeout-choice,
+.draft-copy,
+.brief-link,
+.text-button,
+.mode-tab {
+  color: #c7d6f1;
+  background: rgba(141, 165, 208, 0.065);
+  border-color: rgba(171, 190, 220, 0.16);
+}
+
+.mode-tab-active,
+.workspace-mode-switch [role="tab"][aria-selected="true"] {
+  color: #f1f6ff;
+  background: rgba(77, 137, 233, 0.15);
+  box-shadow: inset 0 0 0 1px rgba(111, 164, 255, 0.2);
+}
+
+.agent-pill.agent-active,
+.agent-sage,
+.agent-amber,
+.agent-rose,
+.thread-note-mark {
+  color: #b9d4ff;
+  background: rgba(62, 119, 213, 0.14);
+  border-color: rgba(105, 158, 244, 0.18);
+}
+
+.thread-empty strong,
+.thread-meta strong,
+.thread-note .thread-meta strong {
+  color: #d7e5ff;
+}
+
+.send-button {
+  color: #fff;
+  background: #4f8fff;
+}
+
+.send-button:hover:not(:disabled) {
+  background: #3978e6;
+}
+
+.status-open,
+.workspace-status-open,
+.workspace-status-pending {
+  color: #b9d4ff;
+  background: rgba(62, 119, 213, 0.12);
+  border-color: rgba(105, 158, 244, 0.18);
+}
+
+.status-filled,
+.workspace-status-confirmed,
+.workspace-status-served,
+.availability-pill.is-available,
+.availability-toggle.is-available {
+  color: #b9d4ff;
+  background: rgba(62, 119, 213, 0.13);
+  border-color: rgba(105, 158, 244, 0.18);
+}
+
+.availability-toggle p {
+  color: #bdd7ff;
+}
+
+.avatar-green {
+  color: #b8d3ff;
+  background: linear-gradient(145deg, rgba(68, 127, 225, 0.28), rgba(31, 54, 93, 0.75));
+  border-color: rgba(111, 164, 255, 0.18);
+}
+
+.dark-mode {
+  --color-brand-50: #f2f6ff;
+  --color-brand-100: #dce8ff;
+  --color-brand-200: #bdd3ff;
+  --color-brand-300: #9fc3ff;
+  --color-brand-400: #82b0ff;
+  --color-brand-500: #6298f2;
+  --color-brand-600: #4b7ed8;
+  --color-brand-700: #365fa9;
+  --color-brand-800: #29477d;
+  --color-brand-900: #1c3157;
+  --color-brand-950: #101c34;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgba(112, 168, 255, 0.78);
+  outline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+  .ascii-butterflies {
+    opacity: 0.58;
+  }
+}
+
+/* Untitled UI sidebar composition, tuned to Ministry Pod's dark blue canvas. */
+:root {
+  --leaf: #a9cbff;
+  --leaf-dark: #29477d;
+  --moss: #172541;
+  --lime: #83b4ff;
+  --coral: #83b4ff;
+}
+
+.app-shell {
+  grid-template-columns: 276px minmax(0, 1fr);
+}
+
+.sidebar.ministry-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  min-height: 640px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 22px 14px 16px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: linear-gradient(180deg, rgba(5, 7, 13, 0.98), rgba(7, 10, 18, 0.94));
+  border-right: 1px solid rgba(171, 190, 220, 0.12);
+  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(18px);
+}
+
+.ministry-brand {
+  gap: 11px;
+  margin: 0 2px 24px;
+  padding: 0 7px;
+  text-decoration: none;
+}
+
+.ministry-brand .brand-mark {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  color: #07101f;
+  background: linear-gradient(145deg, #b9d4ff, #70a8ff);
+  border: 1px solid rgba(217, 231, 255, 0.38);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(55, 126, 255, 0.22);
+  transform: none;
+}
+
+.ministry-brand .brand-mark svg {
+  transform: none;
+}
+
+.ministry-brand .brand-lockup {
+  min-width: 0;
+}
+
+.ministry-brand .brand-lockup strong {
+  font-size: 15px;
+  letter-spacing: -0.045em;
+}
+
+.ministry-brand .brand-lockup small {
+  color: rgba(199, 214, 241, 0.54);
+  font-size: 10px;
+  letter-spacing: 0.01em;
+}
+
+.untitled-switcher {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 7px 9px;
+  color: #e9f1ff;
+  text-align: left;
+  background: rgba(141, 165, 208, 0.065);
+  border-color: rgba(171, 190, 220, 0.16);
+  border-radius: 10px;
+}
+
+.untitled-switcher:hover {
+  background: rgba(141, 165, 208, 0.11);
+  border-color: rgba(171, 190, 220, 0.23);
+}
+
+.untitled-switcher [data-text] {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 0;
+}
+
+.untitled-switcher .church-monogram {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  color: #c7dcff;
+  background: rgba(87, 142, 231, 0.16);
+  border: 1px solid rgba(111, 164, 255, 0.2);
+  border-radius: 9px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.untitled-switcher .church-switcher-copy {
+  width: 100%;
+}
+
+.untitled-switcher .church-switcher-copy strong {
+  color: #e9f1ff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.untitled-switcher .church-switcher-copy small {
+  color: #8998b1;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.ministry-sidebar .sidebar-label {
+  margin: 24px 10px 9px;
+  color: #7989a6;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.ministry-sidebar .sidebar-label-spaced {
+  margin-top: 21px;
+}
+
+.ministry-nav {
+  display: grid;
+  gap: 4px;
+}
+
+.ministry-sidebar .ministry-nav-link {
+  width: 100%;
+  min-height: 40px;
+  max-height: none;
+  gap: 0;
+  padding: 0 10px;
+  color: #9aa8c0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  box-shadow: none;
+  text-decoration: none;
+}
+
+.ministry-sidebar .ministry-nav-link:hover {
+  color: #e2ebfc;
+  background: rgba(141, 165, 208, 0.075);
+}
+
+.ministry-sidebar .ministry-nav-link[aria-current="page"] {
+  color: #ecf3ff;
+  background: rgba(77, 137, 233, 0.13);
+  border-color: rgba(111, 164, 255, 0.13);
+  box-shadow: inset 2px 0 #70a8ff;
+}
+
+.ministry-sidebar .ministry-nav-link > svg {
+  width: 19px;
+  height: 19px;
+  margin-right: 11px;
+  color: #8291aa;
+}
+
+.ministry-sidebar .ministry-nav-link[aria-current="page"] > svg {
+  color: #8db9ff;
+}
+
+.ministry-sidebar .ministry-nav-link > span:first-of-type {
+  color: inherit;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.ministry-sidebar .ministry-nav-link .nav-count {
+  min-width: 21px;
+  height: 21px;
+  color: #c5dcff;
+  background: rgba(79, 143, 255, 0.16);
+  border: 1px solid rgba(111, 164, 255, 0.15);
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+.ministry-sidebar .ministry-nav-link .live-dot {
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  background: #70a8ff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(79, 143, 255, 0.13);
+}
+
+.ministry-sidebar .ministry-settings-link {
+  min-height: 40px;
+  max-height: none;
+  padding: 0 10px;
+}
+
+.ministry-sidebar .sidebar-spacer {
+  min-height: 24px;
+}
+
+.ministry-sidebar .privacy-note {
+  margin: 0 2px 13px;
+  padding: 11px 10px;
+  background: rgba(141, 165, 208, 0.055);
+  border-color: rgba(171, 190, 220, 0.12);
+  border-radius: 10px;
+}
+
+.ministry-sidebar .privacy-icon {
+  color: #a9cbff;
+  background: rgba(67, 126, 224, 0.15);
+}
+
+.ministry-sidebar .privacy-note strong {
+  color: #dce8ff;
+  font-size: 10px;
+}
+
+.ministry-sidebar .privacy-note p {
+  color: #8998b1;
+  font-size: 9px;
+}
+
+.ministry-sidebar .profile {
+  gap: 9px;
+  padding: 12px 2px 0;
+  border-top-color: rgba(171, 190, 220, 0.13);
+}
+
+.ministry-sidebar .profile > span:nth-child(2) {
+  min-width: 0;
+}
+
+.ministry-sidebar .profile strong {
+  overflow: hidden;
+  color: #dce8ff;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ministry-sidebar .profile small {
+  color: #8998b1;
+  font-size: 9px;
+}
+
+.ministry-sidebar .avatar-profile {
+  color: #dce8ff;
+  background: linear-gradient(145deg, rgba(68, 127, 225, 0.36), rgba(31, 54, 93, 0.8));
+  border: 1px solid rgba(111, 164, 255, 0.2);
+}
+
+.ministry-sidebar .profile-more {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  padding: 6px;
+  color: #9aa8c0;
+}
+
+.ministry-sidebar .profile-more:hover {
+  color: #e2ebfc;
+  background: rgba(141, 165, 208, 0.1);
+}
+
+.page-content {
+  width: min(1480px, 100%);
+  padding-right: clamp(22px, 3vw, 48px);
+  padding-left: clamp(22px, 3vw, 48px);
+}
+
+.topbar {
+  min-height: 68px;
+  padding-right: clamp(22px, 3vw, 48px);
+  padding-left: clamp(22px, 3vw, 48px);
+}
+
+.notification-control {
+  position: relative;
+  display: inline-flex;
+}
+
+.notification-control > i {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  background: #70a8ff;
+  border: 1px solid #080a11;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.notification-button {
+  width: 36px;
+  height: 36px;
+  color: #9aa8c0;
+  border-radius: 9px;
+}
+
+.notification-button:hover {
+  color: #e2ebfc;
+  background: rgba(141, 165, 208, 0.1);
+}
+
+.app-shell .hero h1 em,
+.app-shell .workspace-hero-panel h1 em {
+  color: #a9cbff;
+}
+
+.app-shell .workspace-hero-panel,
+.app-shell .workspace-hero-panel.community-hero {
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(72, 126, 220, 0.17), transparent 35%),
+    linear-gradient(112deg, rgba(12, 17, 29, 0.96), rgba(10, 16, 28, 0.9));
+}
+
+.button:focus-visible,
+.ministry-sidebar button:focus-visible,
+.ministry-sidebar a:focus-visible {
+  outline: 2px solid rgba(112, 168, 255, 0.82);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1220px) {
+  .app-shell {
+    grid-template-columns: 244px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1020px) {
+  .app-shell {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar.ministry-sidebar {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 18px;
+    overflow: visible;
+  }
+
+  .ministry-brand {
+    margin: 0;
+    padding: 0;
+  }
+
+  .ministry-brand .brand-lockup small,
+  .ministry-sidebar .church-switcher,
+  .ministry-sidebar .sidebar-label,
+  .ministry-sidebar .sidebar-spacer,
+  .ministry-sidebar .privacy-note,
+  .ministry-sidebar .profile,
+  .ministry-sidebar .ministry-settings-link {
+    display: none;
+  }
+
+  .ministry-nav {
+    display: flex;
+    flex: 1;
+    justify-content: flex-end;
+    gap: 4px;
+    margin: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ministry-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ministry-sidebar .ministry-nav-link {
+    width: auto;
+    min-width: max-content;
+    min-height: 35px;
+    padding: 0 9px;
+  }
+
+  .ministry-sidebar .ministry-nav-link > svg {
+    width: 17px;
+    height: 17px;
+    margin-right: 7px;
+  }
+}
+
+@media (max-width: 720px) {
+  .sidebar.ministry-sidebar {
+    display: block;
+    padding: 12px 15px 10px;
+  }
+
+  .ministry-brand {
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  .ministry-nav {
+    justify-content: flex-start;
+    margin-top: 10px;
+  }
+
+  .topbar {
+    height: 56px;
+    min-height: 56px;
+    justify-content: flex-end;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .topbar .breadcrumbs,
+  .topbar-badges,
+  .topbar-actions > .avatar {
+    display: none;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    flex: 1;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .workspace-mode-switch {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .notification-button {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* The full Untitled UI SidebarNavigationSectionsSubheadings layout. */
+.app-shell {
+  display: flex;
+  align-items: stretch;
+}
+
+.app-shell > .main-area {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.main-area {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.main-area [id] {
+  scroll-margin-top: 84px;
+}
+
+.sidebar.ministry-sidebar.app-navigation-sidebar {
+  position: relative;
+  display: flex;
+  width: auto;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 16px 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: linear-gradient(180deg, rgba(5, 7, 13, 0.98), rgba(7, 10, 18, 0.94));
+  border-right: 1px solid rgba(171, 190, 220, 0.12);
+  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(18px);
+}
+
+.app-navigation-sidebar .ministry-brand {
+  margin: 0;
+  padding: 0;
+}
+
+.ministry-mobile-header .ministry-brand {
+  margin: 0;
+  padding: 0;
+}
+
+.app-navigation-sidebar .brand-mark {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  color: #07101f;
+  background: linear-gradient(145deg, #b9d4ff, #70a8ff);
+  border: 1px solid rgba(217, 231, 255, 0.38);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(55, 126, 255, 0.22);
+  transform: none;
+}
+
+.app-navigation-sidebar .brand-mark svg {
+  transform: none;
+}
+
+.app-navigation-sidebar .brand-lockup strong {
+  font-size: 15px;
+  letter-spacing: -0.045em;
+}
+
+.app-navigation-sidebar .brand-lockup small {
+  color: rgba(199, 214, 241, 0.54);
+  font-size: 10px;
+  letter-spacing: 0.01em;
+}
+
+.app-navigation-sidebar .church-switcher {
+  display: flex;
+}
+
+.app-navigation-sidebar .church-monogram {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  color: #c7dcff;
+  background: rgba(87, 142, 231, 0.16);
+  border: 1px solid rgba(111, 164, 255, 0.2);
+  border-radius: 9px;
+}
+
+.app-navigation-sidebar .church-monogram svg {
+  width: 16px;
+  height: 16px;
+}
+
+.app-navigation-sidebar .sidebar-label {
+  margin: 24px 10px 9px;
+  color: #7989a6;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.app-navigation-sidebar .sidebar-label-spaced {
+  margin-top: 21px;
+}
+
+.app-navigation-sidebar .ministry-nav-link {
+  width: 100%;
+  min-height: 40px;
+  max-height: none;
+  gap: 0;
+  padding: 0 10px;
+  color: #9aa8c0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  box-shadow: none;
+  text-decoration: none;
+}
+
+.app-navigation-sidebar .ministry-nav-link:hover {
+  color: #e2ebfc;
+  background: rgba(141, 165, 208, 0.075);
+}
+
+.app-navigation-sidebar .ministry-nav-link[aria-current="page"] {
+  color: #ecf3ff;
+  background: rgba(77, 137, 233, 0.13);
+  border-color: rgba(111, 164, 255, 0.13);
+  box-shadow: inset 2px 0 #70a8ff;
+}
+
+.app-navigation-sidebar .ministry-nav-link > svg {
+  width: 19px;
+  height: 19px;
+  margin-right: 11px;
+  color: #8291aa;
+}
+
+.app-navigation-sidebar .ministry-nav-link[aria-current="page"] > svg {
+  color: #8db9ff;
+}
+
+.app-navigation-sidebar .ministry-nav-link > span:first-of-type {
+  color: inherit;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.app-navigation-sidebar .ministry-nav-link .nav-count {
+  min-width: 21px;
+  height: 21px;
+  color: #c5dcff;
+  background: rgba(79, 143, 255, 0.16);
+  border: 1px solid rgba(111, 164, 255, 0.15);
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+.app-navigation-sidebar .ministry-nav-link .live-dot {
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  background: #70a8ff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(79, 143, 255, 0.13);
+}
+
+.app-navigation-sidebar .privacy-note {
+  display: flex;
+  margin: 0 2px 13px;
+  padding: 11px 10px;
+  background: rgba(141, 165, 208, 0.055);
+  border-color: rgba(171, 190, 220, 0.12);
+  border-radius: 10px;
+}
+
+.app-navigation-sidebar .privacy-icon {
+  color: #a9cbff;
+  background: rgba(67, 126, 224, 0.15);
+}
+
+.app-navigation-sidebar .privacy-note strong {
+  color: #dce8ff;
+  font-size: 10px;
+}
+
+.app-navigation-sidebar .privacy-note p {
+  color: #8998b1;
+  font-size: 9px;
+}
+
+.app-navigation-sidebar .profile {
+  display: flex;
+  gap: 9px;
+  padding: 12px 2px 0;
+  border-top-color: rgba(171, 190, 220, 0.13);
+}
+
+.app-navigation-sidebar .profile > span:nth-child(2) {
+  min-width: 0;
+}
+
+.app-navigation-sidebar .profile strong {
+  overflow: hidden;
+  color: #dce8ff;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-navigation-sidebar .profile small {
+  color: #8998b1;
+  font-size: 9px;
+}
+
+.app-navigation-sidebar .avatar-profile {
+  color: #dce8ff;
+  background: linear-gradient(145deg, rgba(68, 127, 225, 0.36), rgba(31, 54, 93, 0.8));
+  border: 1px solid rgba(111, 164, 255, 0.2);
+}
+
+.app-navigation-sidebar .profile-more {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  padding: 6px;
+  color: #9aa8c0;
+}
+
+.app-navigation-sidebar .profile-more:hover {
+  color: #e2ebfc;
+  background: rgba(141, 165, 208, 0.1);
+}
+
+.ministry-mobile-header {
+  min-height: 60px;
+  border-bottom-color: rgba(171, 190, 220, 0.12);
+  background: rgba(6, 8, 14, 0.94);
+}
+
+@media (max-width: 1023px) {
+  .app-shell {
+    display: block;
+  }
+
+  .sidebar.ministry-sidebar.app-navigation-sidebar {
+    position: relative;
+    top: auto;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 16px 12px;
+    overflow-y: auto;
+  }
+
+  .app-navigation-sidebar .church-switcher,
+  .app-navigation-sidebar .sidebar-label,
+  .app-navigation-sidebar .sidebar-spacer,
+  .app-navigation-sidebar .privacy-note,
+  .app-navigation-sidebar .profile {
+    display: flex;
+  }
+
+  .app-navigation-sidebar .sidebar-label {
+    display: block;
+  }
+}
+
+@media (max-width: 720px) {
+  .sidebar.ministry-sidebar.app-navigation-sidebar {
+    display: flex;
+    padding: 16px 12px;
+  }
+}
+
